@@ -8,7 +8,7 @@ import { useCallback, useEffect, useState } from 'react';
 import type { UpdaterModalProps as UpdateModalInternalProps } from '@/components/_internal/updater-modal';
 import type { UseModalResult } from '@/hooks/modal';
 import type { Update } from '@tauri-apps/plugin-updater';
-import type { JSX } from 'react';
+import type { ReactNode } from 'react';
 
 const UPDATE_PROGRESS_TOAST_ID =
     'io.github.mecha-natori.metadata-editor.update-progress';
@@ -19,7 +19,7 @@ export interface UpdaterModalProps extends Omit<
 > {}
 
 export interface UseUpdaterResult {
-    UpdaterModal: (props: UpdaterModalProps) => JSX.Element;
+    UpdaterModal: (props: UpdaterModalProps) => ReactNode;
 }
 
 export function useUpdater(): UseUpdaterResult {
@@ -27,14 +27,15 @@ export function useUpdater(): UseUpdaterResult {
     const { handleOpen, ...updaterModalProps } = useModal();
     const { toast } = useToast();
     const UpdaterModal = useCallback(
-        () => (
-            <UpdaterModalInternal
-                currentVersion={update!.currentVersion}
-                newVersion={update!.version}
-                {...updaterModalProps}
-            />
-        ),
-        [update!.currentVersion, update!.version, updaterModalProps]
+        () =>
+            update && (
+                <UpdaterModalInternal
+                    currentVersion={update.currentVersion}
+                    newVersion={update.version}
+                    {...updaterModalProps}
+                />
+            ),
+        [update, updaterModalProps]
     );
     useEffect(() => {
         toast('更新をチェック中...', { toastId: UPDATE_PROGRESS_TOAST_ID });

@@ -23,6 +23,7 @@
             gtk3
             libsoup_3
             webkitgtk_4_1
+            xz
           ];
         in
         pkgs.mkShell {
